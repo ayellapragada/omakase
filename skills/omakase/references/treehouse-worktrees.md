@@ -25,6 +25,12 @@ git switch -c "$task_branch"
 
 Confirm that the worktree, branch, base commit, and lease record match the intended task before editing. Carry the allocation identity in every scheduled follow-up that may resume the task.
 
+## Attach in Codex desktop
+
+After provisioning and checking the branch, attach the returned absolute checkout path to the current chat with `attach_worktree` or the available existing-worktree attachment tool. Continue all file operations in that checkout. Reuse it on later turns; do not ask desktop tools to create a replacement or duplicate worktree.
+
+Attachment does not transfer lifecycle ownership: retain the Treehouse lease while the PR is open and return it through Treehouse after landing, using the identity checks below. Do not archive or remove a Treehouse checkout through desktop worktree cleanup. If attachment fails, preserve the checkout and lease and report the attachment failure separately from provisioning.
+
 Satisfy required local files after acquisition using the project profile without exposing or committing their contents. Treehouse hooks do not own bootstrap: their failures are non-fatal, so correctness-critical setup and dependency refresh remain ordered profile steps. Run those steps even when a reused slot already contains dependencies; the warm slot should make an incremental refresh cheap, not make freshness implicit.
 
 ## Retain and return
