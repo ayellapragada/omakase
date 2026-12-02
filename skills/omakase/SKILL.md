@@ -75,6 +75,8 @@ Plan at a depth proportionate to the change. For a straightforward, well-specifi
 
 ### Implement and validate
 
+Before changing a shared function or component, check which callers rely on the behavior you’re changing. If you move or consolidate logic, preserve the validation and error handling those callers depend on.
+
 Work in the isolated checkout. Follow the profile's ordered bootstrap and validation entries plus repository-provided checks. Read [references/project-guidance.md](references/project-guidance.md) before setup or validation; it defines runtime selection, clean bootstrap, dependency-tree safety, generated artifacts, sandbox preflight, long-running processes, and durable profile updates.
 
 Before final validation or declaring a PR verified, run [prune-tests](https://github.com/caldoai/skills/tree/main/skills/prune-tests) on tests added or changed by the PR. Invoke the skill when installed; otherwise read its [SKILL.md](https://raw.githubusercontent.com/caldoai/skills/main/skills/prune-tests/SKILL.md) and apply the pass directly. If the source cannot be read, report the limitation rather than claiming the pass ran. Skip the pass when the PR changes no tests. Keep this scoped to the PR, not a repository-wide test cleanup.
