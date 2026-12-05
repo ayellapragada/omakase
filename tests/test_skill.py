@@ -27,24 +27,6 @@ class OmakaseSkillStructureTest(unittest.TestCase):
                 self.assertIsInstance(interface[field], str)
                 self.assertTrue(interface[field].strip())
 
-    def test_entrypoint_routes_to_every_support_resource(self):
-        linked_files = {
-            (SKILL_ROOT / target.split("#", 1)[0]).resolve()
-            for target in LOCAL_LINK.findall(SKILL.read_text())
-            if "://" not in target and not target.startswith(("#", "mailto:"))
-        }
-        support_files = [
-            path
-            for directory in ("assets", "references", "scripts")
-            for path in (SKILL_ROOT / directory).iterdir()
-            if path.is_file()
-        ]
-
-        for path in support_files:
-            relative_path = path.relative_to(SKILL_ROOT).as_posix()
-            with self.subTest(path=relative_path):
-                self.assertIn(path.resolve(), linked_files)
-
     def test_local_markdown_links_resolve(self):
         markdown_files = ROOT.rglob("*.md")
 

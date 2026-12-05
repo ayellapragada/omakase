@@ -1,6 +1,6 @@
 # Omakase
 
-Omakase is a personal Codex conductor skill for coding work that is intended to land. Codex remains the application and coding agent; Omakase supplies consistent defaults for isolation, project setup, validation, publication, CI follow-up, and review follow-up.
+Omakase is a personal Codex conductor skill for coding work that is intended to land. Codex remains the application and coding agent; Omakase coordinates relevant verification, proportionate review, and publication within existing user and repository authority.
 
 This repository is shared for reference. It is built for my own environment and workflow, not maintained as a general-purpose tool. There is no promise of portability, compatibility, support, or a stable interface. The setup notes below describe my usage; adapting it to another environment is up to you.
 
@@ -8,13 +8,11 @@ It is deliberately not a second agent harness, issue tracker, daemon, or replace
 
 ## What it coordinates
 
-- Its own lean delivery workflow for planning, isolation, validation, review, and publication
-- Optional specialized skills, including Superpowers, when explicitly requested or justified by scale, risk, or repository policy
-- GitHub tooling for issues, pull requests, checks, and Actions evidence
-- Repository-approved integrations for issue and internal-service context when available
-- Codex scheduled follow-ups for pending CI and review work
-- A globally ignored `.omakase.local.yml` for verified machine-local project knowledge
-- Treehouse as the required reusable-worktree layer when Codex has not already isolated the task
+- A small delivery workflow that scales with the change
+- Repository-selected checks, preserving valid passes during failed-suite retries
+- Self-review for routine work and independent review when risk warrants it
+- Authorized publication and requested CI or review follow-up
+- Optional setup, visual, and provider references loaded only when needed
 
 ## Personal setup
 
@@ -26,7 +24,9 @@ The active personal installation links this repository's skill directory into th
 
 Changes to `skills/omakase/` therefore apply to the installed skill without a separate copy or packaging step.
 
-[Treehouse](https://github.com/kunchenguid/treehouse) is a required machine prerequisite for work that begins in a primary checkout. Omakase reuses an existing task-specific worktree when Codex already supplied one; otherwise it leases a warmed Treehouse slot from a project-local pool and retains that lease through publication and follow-up.
+Use a suitable existing checkout. Isolation is appropriate when an active editor, concurrent edits, or repository requirements make it necessary. Follow the host's worktree provider; Treehouse is optional and its lifecycle guidance applies only when selected.
+
+A machine-local project profile is optional. Missing profiles, unrelated lease maintenance, and optional screenshot uploads do not block ordinary delivery.
 
 ## Repository structure
 

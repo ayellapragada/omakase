@@ -2,7 +2,7 @@
 version: 1
 
 bootstrap:
-  # Ordered, idempotent steps required in every fresh worktree.
+  # Ordered, idempotent setup needed by checks that consume these dependencies.
   steps:
     - runtime:
       run:
